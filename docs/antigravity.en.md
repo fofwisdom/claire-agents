@@ -8,9 +8,8 @@ Install the Claire Bible `claire` plugin in **Antigravity GUI** and connect the 
 
 ## Before You Start (1 Minute)
 
-1. Sign in to your **Claire Bible** web interface.
-2. Open **LLM provider settings** (`/account/providers`) and switch **Extraction mode** to **`Agent Client (client)`**.
-3. Keep **MCP Settings** (`/account/mcp`) open in your browser to copy the quick setup prompt or download `mcp_config.json`.
+1. Sign in to your **Claire Bible** web interface. (Extraction mode is chosen per ingest request or via `claire ingest`, so no global mode switch is needed.)
+2. Keep **MCP Settings** (`/account/mcp`) open in your browser to copy the quick setup prompt or download `mcp_config.json`.
 
 ---
 
@@ -21,7 +20,7 @@ Antigravity installs the `claire` plugin under `~/.gemini/config/plugins/claire`
 1. On Claire Bible **`/account/mcp`**, locate **Official Agent Marketplace (GitHub)** and click **Copy** next to **Antigravity quick setup prompt**.
    - Starting directly from GitHub? Copy below and replace `<your-claire-server>`:
    ```text
-   Download claire-antigravity-v0.0.15.zip from the latest Release of
+   Download claire-antigravity-v0.0.16.zip from the latest Release of
    https://github.com/fofwisdom/claire-agents, verify SHA256SUMS, install it into
    ~/.gemini/config/plugins/claire, and merge claire (https://<your-claire-server>/mcp) into
    ~/.gemini/config/mcp_config.json while preserving existing entries.
@@ -36,7 +35,7 @@ Antigravity installs the `claire` plugin under `~/.gemini/config/plugins/claire`
 
 ## Method 2 (Point-and-Click): Manual Setup
 
-1. Download **`claire-antigravity-v0.0.15.zip`** from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest) and unzip it to obtain the **`claire`** folder.
+1. Download **`claire-antigravity-v0.0.16.zip`** from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest) and unzip it to obtain the **`claire`** folder.
 2. Move **`claire`** into your Antigravity plugins directory (`~/.gemini/config/plugins/claire/plugin.json`).
    - macOS Finder: `Command + Shift + G` -> `~/.gemini/config`
    - Windows File Explorer: `%USERPROFILE%\.gemini\config`
@@ -72,7 +71,7 @@ On first tool call, Antigravity displays **`Allow using this MCP tool?`** for `c
 
 ---
 
-## Three Workflows Ready to Use (`v0.0.15`)
+## Three Workflows Ready to Use (`v0.0.16`)
 
 You only need the unified **`claire`** skill with three subcommands: **`claire ingest`**, **`claire regenerate`**, and **`claire query`** (plus the 3 quick starter prompts in `Plugins -> Claire Bible`).
 
@@ -99,11 +98,11 @@ When handling URLs or external files, the top-level agent stages them without re
 
 1. Verify checksum and extract:
    ```bash
-   curl -fsSLO "https://github.com/fofwisdom/claire-agents/releases/download/v0.0.15/claire-antigravity-v0.0.15.tar.gz"
-   curl -fsSLO "https://github.com/fofwisdom/claire-agents/releases/download/v0.0.15/SHA256SUMS"
+   curl -fsSLO "https://github.com/fofwisdom/claire-agents/releases/download/v0.0.16/claire-antigravity-v0.0.16.tar.gz"
+   curl -fsSLO "https://github.com/fofwisdom/claire-agents/releases/download/v0.0.16/SHA256SUMS"
    sha256sum -c SHA256SUMS --ignore-missing
    mkdir -p ~/.gemini/config/plugins
-   tar -xzf claire-antigravity-v0.0.15.tar.gz -C ~/.gemini/config/plugins
+   tar -xzf claire-antigravity-v0.0.16.tar.gz -C ~/.gemini/config/plugins
    agy plugin validate --strict ~/.gemini/config/plugins/claire
    ```
 2. Add `"claire": {"url": "https://<your-claire-server>/mcp"}` inside `~/.gemini/config/mcp_config.json` under `"mcpServers"`.

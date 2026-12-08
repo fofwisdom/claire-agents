@@ -67,9 +67,9 @@ Use this skill whenever the user wants to save, ingest, upload, archive, extract
 
 #### Flow D: Pending Queue, Existing `document_id`, or No New Input
 1. If the user provides an existing `document_id`:
-   - If the document is already `pending`, invoke `claire-extractor` inheriting the main agent's active model and pass `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name directly without calling `extract_stage`.
-   - If the user wants to **regenerate / re-extract** (`재생성`, `재추출`) from the stored raw text (also available directly via `claire regenerate`), call `extract_stage(document_id="<id>", force=True)` (or instruct `claire-extractor` to call `extract_claim(document_id="<id>", force=True)`), then hand `document_id` to `claire-extractor`.
-   - If the user wants to **re-fetch from its source URL and re-ingest** (`원문 재수집`, `재적재`), call `extract_stage(document_id="<id>", force=True, refetch=True)` and hand `document_id` to `claire-extractor`.
+   - If the document is already `pending` and no additional `renditions` were requested, invoke `claire-extractor` inheriting the main agent's active model and pass `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name directly without calling `extract_stage`.
+   - If the user wants to **regenerate / re-extract** (`재생성`, `재추출`) from the stored raw text (also available directly via `claire regenerate`) or requests additional `renditions` (`concise`, `academic`), call `extract_stage(document_id="<id>", force=True, renditions=...)` (omitting `renditions` when not requested; always use `extract_stage` when selecting `renditions` since `extract_claim` cannot select `renditions`), then hand `document_id` to `claire-extractor`.
+   - If the user wants to **re-fetch from its source URL and re-ingest** (`원문 재수집`, `재적재`), call `extract_stage(document_id="<id>", force=True, refetch=True)` (adding `renditions=...` if requested; note `refetch=True` marks prior additional renditions stale so unsubmitted ones are cleared on commit) and hand `document_id` to `claire-extractor`.
 2. If the user provides no new URL, file, note, or `document_id` (or asks to process waiting or queued items), call `extract_queue(status="pending", limit=50)` via `extract_queue`.
 3. If `count == 0`, give a clear welcoming message telling the user that no pending items are waiting and to paste a URL, local file path, or text note to start.
 4. Otherwise invoke `claire-extractor` inheriting the main agent's active model and pass the pending `document_id` items from `sources` together with the main agent's exact active processing LLM model name, then report the extraction result together with the remaining pending count.
@@ -94,8 +94,8 @@ Use this subcommand whenever the user asks to regenerate (`재생성`, `재추�
    - If the user provided a `document_id`, use it directly.
    - If the user identified the document by title, topic, or URL, call `doc_list(query=..., kb="personal")` to resolve the matching `document_id`. If multiple documents match, list them briefly and ask the user which one to regenerate.
 2. **Re-Open Stored Raw Source**:
-   - Call `extract_stage(document_id="<id>", force=True)` (keep `refetch=False` so stored `raw_text` is reused without network fetching).
-   - If the user explicitly requested re-fetching the remote source (`원문 재수집`, `재적재`), pass `refetch=True`: `extract_stage(document_id="<id>", force=True, refetch=True)`.
+   - Call `extract_stage(document_id="<id>", force=True)` (keep `refetch=False` so stored `raw_text` is reused without network fetching). When the user explicitly asks for additional renditions (`concise`, `academic`), pass `renditions=["concise"]`, `["academic"]`, or both to `extract_stage(document_id="<id>", force=True, renditions=...)`.
+   - If the user explicitly requested re-fetching the remote source (`원문 재수집`, `재적재`), pass `refetch=True`: `extract_stage(document_id="<id>", force=True, refetch=True)` (with `renditions=...` if requested); note that `refetch=True` marks existing additional renditions stale so unsubmitted ones are cleared on commit.
 3. **Delegate Isolated Extraction**:
    - Invoke `claire-extractor` (`agents/claire-extractor.md`) inheriting the main agent's active model and pass only `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes `extract_spec` -> `extract_claim` -> `extract_read` -> `extract_submit(dry_run=True)` -> `extract_submit(dry_run=False)`.
 
@@ -110,25 +110,29 @@ Use this skill to answer questions from Claire Bible personal and shared knowled
 ### Query Rules (`CT23` and Zero-LLM Discipline)
 
 1. **Discover KBs first with `kb_list`**: Call `kb_list()` (zero arguments) when external KB numbers are unknown. For your own personal KB you can pass `kb="personal"` or its external number; for shared KBs pass the exact external `kb` number returned by `kb_list()`.
-2. **Always pass `kb` on scoped read tools**: `kb_overview`, `entity_search`, `entity_get`, `graph_neighbors`, `graph_path`, `graph_context`, `doc_list`, and `doc_get` all require `kb` (`kb_required` if omitted).
+2. **Always pass `kb` on scoped read tools**: `kb_overview`, `layer_list`, `bridge_list`, `entity_search`, `entity_get`, `graph_neighbors`, `graph_path`, `graph_context`, `doc_list`, and `doc_get` all require `kb` (`kb_required` if omitted).
 3. **Zero Server LLM Calls / Read-Only**: Read tools inspect SQLite and FTS5 only and never alter unread (`seen`) status. Inspect `truncated`, `omitted`, `documents_truncated`, and `documents_omitted` so capped lists are never mistaken for missing data.
 
 ### Exploration & Contribution Loop
 
-1. **Discover & Orient (`kb_list` / `kb_overview`)**:
+1. **Discover & Orient (`kb_list` / `kb_overview` / `layer_list`)**:
    - Call `kb_list()` to list `personal_kb` and accessible shared KBs with document/entity counts.
    - Call `kb_overview(kb=..., include_stats=True)` when topics or top hubs are unknown.
+   - Call `layer_list(kb=...)` to inspect subscribed reference layers, canonical KB resolutions, and active public themes.
 2. **Search Entities & Documents (`entity_search` / `doc_list`)**:
    - Call `entity_search(query=..., entity_type=..., limit=8, kb=...)` to inspect both exact/alias matches (`exact_matches`) and FTS5 full-text matches (`hits`).
    - Call `doc_list(limit=30, since=..., query=..., kb=...)` to filter documents by ISO8601/date or title/URL substring (max `limit` 100).
 3. **Traverse Frontier (`graph_neighbors` / `graph_path`)**:
-   - Call `graph_neighbors(entity_ids=[...], exclude_ids=[...], limit=50, kb=...)` to expand 1-hop neighbors sorted by `degree` descending, passing visited IDs in `exclude_ids`.
+   - Call `graph_neighbors(entity_ids=[...], exclude_ids=[...], limit=50, directed=False, include_inferred=True, as_of=..., kb=...)` to expand 1-hop neighbors sorted by `degree` descending, passing visited IDs in `exclude_ids`. Traversal is undirected by default (`directed=False`); set `directed=True` for directed edges only, `include_inferred=False` to exclude rule-inferred edges, or `as_of` (UTC date/timestamp) for temporal validity filtering.
    - Narrow searches inside a 1-hop neighborhood with `entity_search(query=..., near_ids=[...], kb=...)`.
-   - Call `graph_path(from_id=..., to_id=..., max_hops=4, kb=...)` to find the shortest undirected BFS path directly.
-4. **Gather Grounded Context (`graph_context` / `entity_get` / `doc_get`)**:
-   - Call `graph_context(entity_ids=[...], compact=True, kb=...)` on up to 10 entities (or `compact=False` when full observations and source summaries are required).
-   - Call `entity_get(entity_id=..., full=False, kb=...)` for one entity's full observations, neighbors, and up to 10 linked documents.
+   - Call `graph_path(from_id=..., to_id=..., max_hops=4, directed=False, include_inferred=True, as_of=..., kb=...)` to find the shortest undirected BFS path by default (`directed=True` for directed paths).
+4. **Gather Grounded Context (`graph_context` / `entity_get` / `bridge_list` / `doc_get`)**:
+   - Call `graph_context(entity_ids=[...], compact=True, include_inferred=True, as_of=..., include_bridges=False, kb=...)` on up to 10 entities (or `compact=False` when full observations and source summaries are required; set `include_bridges=True` to append read-only `[Reference Layer: ...]` blocks).
+   - Call `entity_get(entity_id=..., full=False, include_inferred=True, as_of=..., include_bridges=False, kb=...)` for one entity's full observations, propositions, neighbors, and up to 10 linked documents (with optional `include_bridges=True`).
+   - Call `bridge_list(kb=..., entity_id=...)` to inspect active read-only cross-layer bridges for the KB or a single `entity_id`.
    - Call `doc_get(document_id=..., kb=...)` for one document's complete summary, rendered detail, URL, and metadata.
 5. **Optional Contribution (`contrib_candidates` / `contrib_submit`)**:
-   - When the user asks to contribute personal documents to a shared KB, theme, or federated remote KB, inspect scored matches with `contrib_candidates(kb=..., theme=..., remote_kb=...)` and submit explicitly with `contrib_submit(document_ids=[...], theme=..., remote_kb=...)` (`write` scope required).
+   - When the user asks to contribute personal documents to a shared KB, theme, or federated remote KB, first call `contrib_candidates` passing **exactly one** of `kb` (e.g. `kb="personal"` or an external shared KB number), `theme`, or `remote_kb` (plus optional `include_uploads=True` to include file uploads).
+   - Submit explicitly confirmed documents with `contrib_submit(document_ids=[...], theme=...)` OR `contrib_submit(document_ids=[...], remote_kb=...)` OR `contrib_submit(document_ids=[...])` (omit both `theme` and `remote_kb` for auto-routing; never pass both together; `write` scope required).
+   - Worldview firewall: `real` targets reject non-`real` documents with `worldview_firewall_blocked`; in a `fictional`-promoted personal KB, only documents explicitly verified with `worldview_hint="real"` can be contributed to `real` targets.
 6. **Report Grounded Answer**: Cite entity names, document IDs, and source URLs accurately from tool output without inventing unstated facts.

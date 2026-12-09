@@ -13,15 +13,15 @@ Official Claire Bible agent plugins for OAuth 2.1 MCP connection, direct URL/doc
 
 ## Supported Agents
 
-- **`claire`** (`antigravity`, `claire-antigravity-v0.0.16`): Antigravity plugin providing the unified claire skill (ingest, regenerate, query subcommands), isolated source extraction, and knowledge graph queries over the global claire MCP server.
-- **`claire`** (`claude`, `claire-claude-v0.0.16`): Claude plugin providing /claire:ingest, /claire:regenerate, and /claire:query skills with isolated source extraction for your claire MCP server.
-- **`claire`** (`codex`, `claire-codex-v0.0.16`): ChatGPT (Codex) plugin providing the unified claire skill (ingest, regenerate, query subcommands) with an isolated claire-extractor subagent for your claire MCP server.
+- **`claire`** (`antigravity`, `claire-antigravity-v0.0.17`): Antigravity plugin providing the unified claire skill (ingest, regenerate, query subcommands), isolated source extraction, and knowledge graph queries over the global claire MCP server.
+- **`claire`** (`claude`, `claire-claude-v0.0.17`): Claude plugin providing /claire:ingest, /claire:regenerate, and /claire:query skills with isolated source extraction for your claire MCP server.
+- **`claire`** (`codex`, `claire-codex-v0.0.17`): ChatGPT (Codex) plugin providing the unified claire skill (ingest, regenerate, query subcommands) with an isolated claire-extractor subagent for your claire MCP server.
 
 <a id="antigravity"></a>
 ## Antigravity (GUI-First Setup)
 
 - **Step-by-step guides**: [한국어 가이드](./docs/antigravity.ko.md) · [English Guide](./docs/antigravity.en.md)
-- **GitHub Releases**: [Download `claire-antigravity-v0.0.16.zip`](https://github.com/fofwisdom/claire-agents/releases/latest)
+- **GitHub Releases**: [Download `claire-antigravity-v0.0.17.zip`](https://github.com/fofwisdom/claire-agents/releases/latest)
 
 1. In **MCP Settings** (`/account/mcp`), copy the **Antigravity quick setup prompt** and paste it into Antigravity `+ New Conversation` (installs `~/.gemini/config/plugins/claire` and merges `mcpServers.claire` into `~/.gemini/config/mcp_config.json`).
 2. Open **`Customizations -> Installed -> MCP Servers`**, click **`Authenticate`** next to **`claire`**, approve `readonly` and `write` in the browser, copy the authorization code, paste it into **`Enter authorization code`**, and click **`Submit`**.
@@ -41,20 +41,20 @@ Official Claire Bible agent plugins for OAuth 2.1 MCP connection, direct URL/doc
 ## ChatGPT (Codex App, Codex CLI, and ChatGPT Web/Desktop)
 
 - **Step-by-step guides**: [한국어 안내](./docs/chatgpt.ko.md) · [English Guide](./docs/chatgpt.en.md)
-- **GitHub Releases**: [Download `claire-codex-v0.0.16.zip`](https://github.com/fofwisdom/claire-agents/releases/latest)
 
-1. **Codex app / CLI (full ingest, isolated extraction, and query)**: In Claire Bible **MCP Settings** (`/account/mcp`), copy the **ChatGPT (Codex) quick setup prompt** and paste it into a new Codex conversation (installs the unified `skills/claire` skill for `$claire ingest` / `$claire regenerate` / `$claire query`, `agents/claire-extractor.toml` with `sandbox_mode = "read-only"`, and `rules/AGENTS.md`, runs `codex mcp add claire --url ...`, and starts `codex mcp login claire`).
-2. **ChatGPT web / desktop chat (read-only search)**: Enable **Developer Mode** in ChatGPT connector settings, add `https://<your-claire-server>/mcp` with OAuth, and **clear `Allow write access`** on the Claire Bible consent screen so only `readonly` is granted.
+1. **Codex app / CLI: install the plugin**: Add the marketplace **`fofwisdom/claire-agents`** in the plugin page of the Codex app (CLI: `codex plugin marketplace add fofwisdom/claire-agents`) and install **`Claire Bible`** (`claire`). The plugin holds the unified `claire` skill (`$claire ingest` / `$claire regenerate` / `$claire query`). No file download is necessary.
+2. **Codex app / CLI: connect your Claire server**: Open **Settings -> MCP servers -> Add server**, enter the name `claire`, choose **Streamable HTTP**, and enter the MCP address that Claire Bible **MCP Settings** (`/account/mcp`) shows (`https://<your-claire-server>/mcp`). Save, select **Restart**, then select **Authenticate** and approve `readonly` and `write` in the browser. In a terminal, `codex mcp add claire --url ...` -> `codex mcp login claire` gives the same result. If the server is not connected, `$claire` gives these steps in the chat.
+3. **ChatGPT web / desktop chat (read-only search)**: Enable **Developer Mode** in ChatGPT connector settings, add `https://<your-claire-server>/mcp` with OAuth, and **clear `Allow write access`** on the Claire Bible consent screen so only `readonly` is granted.
 
 <details>
 <summary>CLI &amp; Advanced Verification (Terminal / SHA256SUMS)</summary>
 
 - Claude Code CLI: `claude plugin install claire --marketplace fofwisdom/claire-agents` -> `claude mcp add --transport http --scope user claire https://<your-claire-server>/mcp` -> `claude mcp login claire`.
-- Codex CLI: download `claire-codex-v0.0.16.tar.gz` and `SHA256SUMS` from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest), install `skills/claire`, `agents/claire-extractor.toml`, and `rules/AGENTS.md` under `~/.codex/`, then run `codex mcp add claire --url "https://<your-claire-server>/mcp"` -> `codex mcp login claire`.
-- Antigravity CLI / checksum check: download `claire-antigravity-v0.0.16.tar.gz` and `SHA256SUMS` from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest), run `sha256sum -c SHA256SUMS --ignore-missing`, extract into `~/.gemini/config/plugins/`, and add `mcpServers.claire` in `~/.gemini/config/mcp_config.json`.
+- Codex CLI: `codex plugin marketplace add fofwisdom/claire-agents` -> install `claire` -> `codex mcp add claire --url "https://<your-claire-server>/mcp"` -> `codex mcp login claire`. Optional hardening: `claire-codex-v0.0.17.tar.gz` from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest) holds `agents/claire-extractor.toml` (an extractor agent without the shell tool) and `rules/AGENTS.md`; see the ChatGPT guide.
+- Antigravity CLI / checksum check: download `claire-antigravity-v0.0.17.tar.gz` and `SHA256SUMS` from [GitHub Releases](https://github.com/fofwisdom/claire-agents/releases/latest), run `sha256sum -c SHA256SUMS --ignore-missing`, extract into `~/.gemini/config/plugins/`, and add `mcpServers.claire` in `~/.gemini/config/mcp_config.json`.
 
 </details>
 
 ## Server Authentication Model
 
-This repository (`v0.0.16`) distributes static client skills, subagents, rules, and templates only. Zero server tokens or secrets are included. Every Claire Bible instance shares these bundles and authenticates dynamically over OAuth 2.1 (`PKCE S256` or `/device`).
+This repository (`v0.0.17`) distributes static client skills, subagents, rules, and templates only. Zero server tokens or secrets are included. Every Claire Bible instance shares these bundles and authenticates dynamically over OAuth 2.1 (`PKCE S256` or `/device`).

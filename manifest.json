@@ -6,8 +6,8 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "306b9de19e4971c561b0fab6319af5732be01d4e3b7bd2ecece2af35ab6052f0",
-          "size": 3576
+          "sha256": "33e2b084c4aca7379190d7ac79ca1248936819f63722c225d25e642e51b3f836",
+          "size": 3697
         },
         {
           "path": "agents/claire-extractor.md",
@@ -55,8 +55,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "e46f8b604c6766691a3fb0f065a068f333c238a7bc8de92fbe14400f36e29b4f",
-          "size": 3279
+          "sha256": "f5f7c56b2f47a75ef114d40db57c6685d5b80885cf2594041124ccc7bbe0b36e",
+          "size": 3293
         },
         {
           "path": "agents/extractor.md",
@@ -109,8 +109,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "fa19d866b60744a8baa64bd2e9ad64562d49963adc6d0cd3712c8e9f8a4c1a2f",
-          "size": 3377
+          "sha256": "5389147a8ec6f251c74a9707de21329652082df6e8fa38927dedb16bc08b1dba",
+          "size": 3467
         },
         {
           "path": "agents/claire-extractor.md",

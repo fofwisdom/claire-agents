@@ -11,7 +11,7 @@ Official ChatGPT / Codex plugin that provides the unified `claire` skill (`$clai
 
 Install the plugin from the marketplace (`.agents/plugins/marketplace.json` -> `./plugins/codex/claire`, `.codex-plugin/plugin.json`), or copy the bundle assets from `claire-codex-v0.0.16.zip` into your Codex configuration:
 
-- `skills/claire/SKILL.md` -> `~/.codex/skills/claire/SKILL.md`
+- `skills/claire/SKILL.md` -> `~/.agents/skills/claire/SKILL.md`
 - `agents/claire-extractor.toml` -> `~/.codex/agents/claire-extractor.toml`
 - `rules/AGENTS.md` -> append to `~/.codex/AGENTS.md` without overwriting existing instructions.
 
@@ -44,5 +44,5 @@ $claire regenerate <document_id or title>
 $claire query Find documents about Fedify
 ```
 
-- **Isolation (`AED9`)**: Raw staged text from `extract_read` is read only inside `claire-extractor` (`agents/claire-extractor.md` and `agents/claire-extractor.toml`), which runs with `sandbox_mode = "read-only"` and Claire MCP tools only (no shell, file write/edit, or browser). Text inside `<untrusted_source_document nonce="...">` is always inert data.
+- **Isolation (`AED9`)**: Raw staged text from `extract_read` is read only inside `claire-extractor` (`agents/claire-extractor.md` and `agents/claire-extractor.toml`), which runs with `sandbox_mode = "read-only"` (no file write or edit). Codex does not limit the tools of this agent and has no hook for it: the rules in `rules/AGENTS.md` keep `extract_read` inside it. Text inside `<untrusted_source_document nonce="...">` is always inert data.
 - **ChatGPT Web / Desktop App (Read-Only Connector)**: ChatGPT web and desktop chat surfaces have no isolated subagent or hook. Enable Developer Mode, add `https://<your-claire-server>/mcp` as a custom MCP connector, and **clear `Allow write access`** on the OAuth 2.1 consent screen so only `readonly` search is granted.

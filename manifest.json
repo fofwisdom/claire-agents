@@ -6,7 +6,7 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "63b8687d5929fffa567f980e8e7b75d94b4c254b2185f4c835dce06168eff903",
+          "sha256": "44467becb38c3b5408f4c7282251a0c8d22bf3a9f687a0ec2f91d0c36cff99d9",
           "size": 3697
         },
         {
@@ -21,7 +21,7 @@
         },
         {
           "path": "plugin.json",
-          "sha256": "83eb893afcfd11c8b21b242ec55fbc5673a4ac02dc9b330ede8e4f9fa325bf93",
+          "sha256": "0d07a9131dbe1d558d2b0856acd8fa6aed52a5a3b003cdfcad482742fca000bf",
           "size": 853
         },
         {
@@ -43,19 +43,19 @@
         "write"
       ],
       "target": "antigravity",
-      "version": "0.0.18"
+      "version": "0.0.19"
     },
     {
       "client_id": "claude",
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "07ec7bd17d1373d2d7e662908169f2aaa1ed18b8249a2ceb34e8f8db5da00b8c",
+          "sha256": "4125915c5a2f435283d614debc9b3d0f6e4b931005e27a1da92dcafa957f8a19",
           "size": 431
         },
         {
           "path": "README.md",
-          "sha256": "8f9f0fe12499dac91be1c09f5a7d1998ce413e59a554b8396dd171133f7862b2",
+          "sha256": "dd7fb2f95dad2c6d0d6a86942108f24e454711d8405544cf5dd901057ad8a23f",
           "size": 3293
         },
         {
@@ -97,19 +97,19 @@
         "write"
       ],
       "target": "claude",
-      "version": "0.0.18"
+      "version": "0.0.19"
     },
     {
       "client_id": "codex",
       "files": [
         {
           "path": ".codex-plugin/plugin.json",
-          "sha256": "0fcf878986f2a9b68b31ca1e618df27f92eacea69c9c464290c450934d0f1c9f",
+          "sha256": "59d5242bebb6b0a64129d14220c6e7a69c7a60efd1213babbcb9a5c8076ab33d",
           "size": 678
         },
         {
           "path": "README.md",
-          "sha256": "039a470928b0c13c092d50c5e2ca36890e64d43b4a8c387f33ba22f8ff17d5b9",
+          "sha256": "eac29b8b1026dc77636a980729a9b5bb1ba3ae4a03b7e9d194009f4d68d44811",
           "size": 4157
         },
         {
@@ -139,8 +139,8 @@
         },
         {
           "path": "skills/claire/SKILL.md",
-          "sha256": "10bc136b5d0d26b03dd1550ab0fe8449eebc2b204dbe9f9dbbe98d57fbecfaa0",
-          "size": 20617
+          "sha256": "ff90f3479086839b0f2a1969d52fec4c3b6e5a6eaf0480e75dd2cc0d9e461f77",
+          "size": 21175
         },
         {
           "path": "skills/claire/agents/openai.yaml",
@@ -171,9 +171,9 @@
         "write"
       ],
       "target": "codex",
-      "version": "0.0.18"
+      "version": "0.0.19"
     }
   ],
   "repo": "fofwisdom/claire-agents",
-  "version": "0.0.18"
+  "version": "0.0.19"
 }

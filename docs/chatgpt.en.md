@@ -67,7 +67,7 @@ The Codex app, the Codex CLI, and the IDE extension share this configuration. A 
 
 ---
 
-## Three Subcommands Ready to Use (`v0.0.19`)
+## Three Subcommands Ready to Use (`v0.0.20`)
 
 You only need the unified **`$claire`** skill with three subcommands: **`$claire ingest`**, **`$claire regenerate`**, and **`$claire query`**.
 
@@ -101,7 +101,7 @@ $claire query Find documents about Fedify
 
 ## Update or Remove the Plugin
 
-1. When a new version (`v0.0.19`) is released, update the `Claire Bible` plugin in the plugin page of Codex. Your `claire` server connection stays.
+1. When a new version (`v0.0.20`) is released, update the `Claire Bible` plugin in the plugin page of Codex. Your `claire` server connection stays.
 2. If an earlier version of this guide put the skill in `~/.agents/skills/claire` or `~/.codex/skills/claire`, delete that folder so that it does not duplicate the plugin.
 3. To remove it, remove the `Claire Bible` plugin in the plugin page of Codex, and delete the `claire` server in **Settings -> MCP servers** (terminal: `codex mcp remove claire`).
 
@@ -146,11 +146,11 @@ All functions work with the plugin only. A Codex plugin cannot hold the two item
 - **Global rules**: Add the text of `rules/AGENTS.md` at the end of `~/.codex/AGENTS.md`. The rules then tell the main thread not to read raw staged text also in a chat that did not call the skill.
 
 ```bash
-curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/claire-codex-v0.0.19.tar.gz"
+curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/claire-codex-v0.0.20.tar.gz"
 curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 mkdir -p ~/.codex/agents
-tar -xzf claire-codex-v0.0.19.tar.gz -C /tmp
+tar -xzf claire-codex-v0.0.20.tar.gz -C /tmp
 cp /tmp/claire/agents/claire-extractor.toml ~/.codex/agents/claire-extractor.toml
 cat /tmp/claire/rules/AGENTS.md >> ~/.codex/AGENTS.md
 ```

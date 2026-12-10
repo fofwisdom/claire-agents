@@ -70,9 +70,13 @@ Use this skill whenever the user wants to save, ingest, upload, archive, extract
    - If the document is already `pending` and no additional `renditions` were requested, invoke `claire-extractor` inheriting the main agent's active model and pass `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name directly without calling `extract_stage`.
    - If the user wants to **regenerate / re-extract** (`재생성`, `재추출`) from the stored raw text (also available directly via `claire regenerate`) or requests additional `renditions` (`concise`, `academic`), call `extract_stage(document_id="<id>", force=True, renditions=...)` (omitting `renditions` when not requested; always use `extract_stage` when selecting `renditions` since `extract_claim` cannot select `renditions`), then hand `document_id` to `claire-extractor`.
    - If the user wants to **re-fetch from its source URL and re-ingest** (`원문 재수집`, `재적재`), call `extract_stage(document_id="<id>", force=True, refetch=True)` (adding `renditions=...` if requested; note `refetch=True` marks prior additional renditions stale so unsubmitted ones are cleared on commit) and hand `document_id` to `claire-extractor`.
-2. If the user provides no new URL, file, note, or `document_id` (or asks to process waiting or queued items), call `extract_queue(status="pending", limit=50)` via `extract_queue`.
+2. If the user provides no new URL, file, note, or `document_id` (or asks to process waiting or queued items), call `extract_queue(status="pending", limit=50)`.
 3. If `count == 0`, give a clear welcoming message telling the user that no pending items are waiting and to paste a URL, local file path, or text note to start.
 4. Otherwise invoke `claire-extractor` inheriting the main agent's active model and pass the pending `document_id` items from `sources` together with the main agent's exact active processing LLM model name, then report the extraction result together with the remaining pending count.
+
+### After the Extraction: Report
+
+When `claire-extractor` returns a committed extraction, report the title, `document_id`, and the entity and relation counts, and give `permalink_url` of the commit result as the Silvercord link (`실버코드`) of the document. Give the address exactly as the server returned it. If `permalink_url` is absent or null, give no link and do not build an address yourself. For a request that extracted more than one document, give the link of each document.
 
 ---
 
@@ -98,6 +102,7 @@ Use this subcommand whenever the user asks to regenerate (`재생성`, `재추�
    - If the user explicitly requested re-fetching the remote source (`원문 재수집`, `재적재`), pass `refetch=True`: `extract_stage(document_id="<id>", force=True, refetch=True)` (with `renditions=...` if requested); note that `refetch=True` marks existing additional renditions stale so unsubmitted ones are cleared on commit.
 3. **Delegate Isolated Extraction**:
    - Invoke `claire-extractor` (`agents/claire-extractor.md`) inheriting the main agent's active model and pass only `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes `extract_spec` -> `extract_claim` -> `extract_read` -> `extract_submit(dry_run=True)` -> `extract_submit(dry_run=False)`.
+4. **Report with the Silvercord link**: When `claire-extractor` returns a committed extraction, report the title, `document_id`, and the entity and relation counts, and give `permalink_url` of the commit result as the Silvercord link (`실버코드`) of the document, exactly as the server returned it. If `permalink_url` is absent or null, give no link and do not build an address yourself.
 
 ---
 

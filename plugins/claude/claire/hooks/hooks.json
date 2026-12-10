@@ -6,7 +6,16 @@
         "hooks": [
           {
             "type": "command",
-            "command": "grep -Eq '\"agent_type\" *: *\"claire:extractor\"' && exit 0; echo 'Claire Bible: extract_read is allowed only in the claire:extractor subagent. Use /claire:ingest, or give the document_id to claire:extractor.' >&2; exit 2"
+            "command": "i=$(tr -d '\\n') && printf '%s\\n' \"$i\" | sed 's/\"tool_input\".*//' | grep -Eq '\"agent_type\" *: *\"claire:extractor\"' && exit 0; echo 'Claire Bible: extract_read is allowed only in the claire:extractor subagent. Use /claire:ingest, or give the document_id to claire:extractor.' >&2; exit 2"
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "m='Claire Bible: the claire:extractor subagent can use only the Claire Bible extraction tools.'; i=$(tr -d '\\n') && { printf '%s\\n' \"$i\" | grep -Eq '\"agent_type\" *: *\"claire:extractor\"'; case $? in 0) printf '%s\\n' \"$i\" | sed 's/\"tool_input\".*//' | grep -Eq '\"tool_name\" *: *\"(ToolSearch|mcp__[^\"]+__(extract_spec|extract_queue|extract_claim|extract_read|extract_submit|kb_list|entity_search|graph_neighbors))\"' && exit 0 ;; 1) exit 0 ;; esac; }; echo \"$m\" >&2; exit 2"
           }
         ]
       }

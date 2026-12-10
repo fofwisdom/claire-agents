@@ -10,6 +10,15 @@ allowed-tools: [mcp__claire__kb_list, mcp__claire__kb_overview, mcp__claire__lay
 
 Use this skill to answer questions from Claire Bible personal and shared knowledge bases using deterministic MCP read tools (`readonly` or `write` OAuth 2.1 scope) with zero server LLM calls.
 
+## Claire Bible Server (do this first)
+
+The Claire Bible tools come from the MCP server that the user connected. The name of that server is not fixed: each tool has the name `mcp__<server>__<tool>` (for example `mcp__claire__kb_list`). In this skill, a tool name without a prefix (`kb_list`, `entity_search`) is the tool with that name on the Claire Bible server.
+
+1. Find each connected MCP server that has both `kb_list` and `entity_search`. Search the deferred tools too. Do not use the server name to decide.
+2. If there is no such server, stop and change nothing on the server. Tell the user to connect the Claire Bible server (the MCP address is on the `/account/mcp` page of their Claire Bible server), to sign in, and to give the request again.
+3. If there is more than one such server, ask the user which server to use, by its name. Use only that server for the full request.
+4. Call `kb_list` on the server. If the call fails because of sign-in or scope, stop and tell the user to sign in to the server again with read access.
+
 ## Query Rules (`CT23` and Zero-LLM Discipline)
 
 1. **Discover KBs first with `kb_list`**: Call `kb_list()` (zero arguments) when external KB numbers are unknown. For your own personal KB you can pass `kb="personal"` or its external number; for shared KBs pass the exact external `kb` number returned by `kb_list()`.

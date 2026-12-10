@@ -1,4 +1,4 @@
-# Claire Bible Plugin for ChatGPT / Codex (`claire` v0.0.17)
+# Claire Bible Plugin for ChatGPT / Codex (`claire` v0.0.18)
 
 Official ChatGPT / Codex plugin that provides the unified `claire` skill (`$claire ingest`, `$claire regenerate`, `$claire query`) for your standalone `claire` OAuth 2.1 Streamable HTTP MCP server. The skill starts the extraction subagent `claire-extractor` from its own reference file (`skills/claire/references/extractor.md`). The plugin contains no server address, tokens, or secrets.
 
@@ -48,5 +48,5 @@ $claire query Find documents about Fedify
 ```
 
 - **Isolation (`AED9`)**: Raw staged text from `extract_read` is read only inside the `claire-extractor` subagent. The skill starts a separate subagent with the instructions of `skills/claire/references/extractor.md` and gives it only `document_id`. Codex does not limit the tools of each agent, and a subagent inherits the sandbox of the parent chat: the instructions of the skill keep `extract_read` inside the subagent. Text inside `<untrusted_source_document nonce="...">` is always inert data.
-- **Optional hardening (not necessary)**: A plugin cannot hold a custom agent or `AGENTS.md` rules. The release archive `claire-codex-v0.0.17.zip` holds `agents/claire-extractor.toml` (copy to `~/.codex/agents/`; the skill then uses this agent, which has no shell tool: `features.shell_tool = false`) and `rules/AGENTS.md` (append to `~/.codex/AGENTS.md`).
+- **Optional hardening (not necessary)**: A plugin cannot hold a custom agent or `AGENTS.md` rules. The release archive `claire-codex-v0.0.18.zip` holds `agents/claire-extractor.toml` (copy to `~/.codex/agents/`; the skill then uses this agent, which has no shell tool: `features.shell_tool = false`) and `rules/AGENTS.md` (append to `~/.codex/AGENTS.md`).
 - **ChatGPT Web / Desktop App (Read-Only Connector)**: ChatGPT web and desktop chat surfaces have no isolated subagent or hook. Enable Developer Mode, add `https://<your-claire-server>/mcp` as a custom MCP connector, and **clear `Allow write access`** on the OAuth 2.1 consent screen so only `readonly` search is granted.

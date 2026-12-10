@@ -69,7 +69,7 @@ Codex 앱, Codex CLI, IDE 확장은 이 설정을 함께 씁니다. 한 곳에�
 
 ---
 
-## 바로 사용할 수 있는 하위 명령 3가지 (`v0.0.17`)
+## 바로 사용할 수 있는 하위 명령 3가지 (`v0.0.18`)
 
 사용자는 통합 **`$claire`** 스킬과 3가지 하위 명령(**`$claire ingest`**, **`$claire regenerate`**, **`$claire query`**)만 익히면 됩니다.
 
@@ -103,7 +103,7 @@ $claire query Fedify와 관련된 문서를 찾아 줘
 
 ## 플러그인 업데이트 · 제거
 
-1. 새 버전(`v0.0.17`)이 나오면 Codex의 플러그인 화면에서 `Claire Bible` 플러그인을 업데이트합니다. `claire` 서버 연결은 그대로 유지됩니다.
+1. 새 버전(`v0.0.18`)이 나오면 Codex의 플러그인 화면에서 `Claire Bible` 플러그인을 업데이트합니다. `claire` 서버 연결은 그대로 유지됩니다.
 2. 이 가이드의 이전 판에 따라 스킬을 `~/.agents/skills/claire` 또는 `~/.codex/skills/claire`에 직접 넣었다면, 플러그인과 겹치지 않도록 그 폴더를 삭제하세요.
 3. 제거하려면 Codex의 플러그인 화면에서 `Claire Bible` 플러그인을 제거하고, **Settings → MCP servers**에서 `claire` 서버를 삭제합니다(터미널: `codex mcp remove claire`).
 
@@ -148,11 +148,11 @@ ChatGPT 웹과 데스크톱 일반 채팅에는 추출 전용 서브에이전트
 - **전역 규칙**: `rules/AGENTS.md` 내용을 `~/.codex/AGENTS.md` 끝에 추가하면, 스킬을 부르지 않은 대화에서도 메인 스레드가 원문을 직접 읽지 않도록 하는 규칙이 적용됩니다.
 
 ```bash
-curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/claire-codex-v0.0.17.tar.gz"
+curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/claire-codex-v0.0.18.tar.gz"
 curl -LO "https://github.com/fofwisdom/claire-agents/releases/latest/download/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 mkdir -p ~/.codex/agents
-tar -xzf claire-codex-v0.0.17.tar.gz -C /tmp
+tar -xzf claire-codex-v0.0.18.tar.gz -C /tmp
 cp /tmp/claire/agents/claire-extractor.toml ~/.codex/agents/claire-extractor.toml
 cat /tmp/claire/rules/AGENTS.md >> ~/.codex/AGENTS.md
 ```

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claire Bible"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"

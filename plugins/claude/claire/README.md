@@ -1,4 +1,4 @@
-# Claire Bible Plugin for Claude (`claire` v0.0.20)
+# Claire Bible Plugin for Claude (`claire` v0.0.22)
 
 Official Claude plugin that provides `/claire:ingest`, `/claire:regenerate`, `/claire:query`, and the isolated `claire:extractor` subagent for your Claire Bible OAuth 2.1 Streamable HTTP MCP server. It contains no server address, tokens, or secrets.
 

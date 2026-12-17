@@ -5,14 +5,15 @@
   },
   "metadata": {
     "description": "Official Claire Bible agent plugins for OAuth 2.1 MCP connection, direct URL/document ingest, isolated extraction, and knowledge graph queries.",
-    "version": "0.0.25"
+    "version": "0.0.26"
   },
   "plugins": [
     {
       "name": "claire",
+      "displayName": "Claire Bible",
       "source": "./plugins/claude/claire",
       "description": "Claude plugin providing /claire:ingest, /claire:regenerate, and /claire:query skills with isolated source extraction for your claire MCP server.",
-      "version": "0.0.25",
+      "version": "0.0.26",
       "license": "MIT"
     }
   ]

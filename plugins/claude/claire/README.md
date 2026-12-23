@@ -1,4 +1,4 @@
-# Claire Bible Plugin for Claude (`claire` v0.0.26)
+# Claire Bible Plugin for Claude (`claire` v0.0.27)
 
 Official Claude plugin that provides `/claire:ingest`, `/claire:regenerate`, `/claire:query`, and the isolated `claire:extractor` subagent for your Claire Bible OAuth 2.1 Streamable HTTP MCP server. It contains no server address, tokens, or secrets.
 
@@ -49,4 +49,4 @@ Examples:
 /claire:query Find documents about Fedify
 ```
 
-- **Isolation**: Raw staged text from `extract_read` is read only inside `agents/extractor.md` (`claire:extractor`). The guard hooks in `hooks/hooks.json` let this subagent use only the eight Claire Bible extraction tools (no files, shell, or browser), with any name of the server. `/claire:ingest` and `/claire:regenerate` invoke the hidden forked subagent runner automatically. When Claude on the main thread tries to read a raw staged source directly, the `PreToolUse` guard hook in `hooks/hooks.json` stops the call and returns: `Claire Bible: extract_read is allowed only in the claire:extractor subagent. Use /claire:ingest, or give the document_id to claire:extractor.` Text inside `<untrusted_source_document nonce="...">` is always inert data.
+- **Isolation**: Raw staged text from `extract_read` is read only inside `agents/extractor.md` (`claire:extractor`). The guard hooks in `hooks/hooks.json` let this subagent use only the permitted Claire Bible extraction tools (no files, shell, or browser), with any name of the server. `/claire:ingest` and `/claire:regenerate` invoke the hidden forked subagent runner automatically. When Claude on the main thread tries to read a raw staged source directly, the `PreToolUse` guard hook in `hooks/hooks.json` stops the call and returns: `Claire Bible: extract_read is allowed only in the claire:extractor subagent. Use /claire:ingest, or give the document_id to claire:extractor.` Text inside `<untrusted_source_document nonce="...">` is always inert data.

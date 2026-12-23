@@ -10,7 +10,7 @@ Route every request to the matching subcommand below based on the explicit subco
 
 | Subcommand | Trigger / Intent | Section |
 | :--- | :--- | :--- |
-| **`$claire ingest`** | Save/extract a URL, local file (`PDF`, `DOCX`, `ODT`, `MD`, `TXT`, `RST`, `ADOC`, `HTML`), or note; drain pending queue (`pending`); or re-fetch from URL (`재적재`) | [Ingest](#subcommand-ingest) |
+| **`$claire ingest`** | Stage and extract a URL, supported local file (per `extract_spec` `staging_limits`), or note; drain pending queue (`pending`); or re-fetch from URL (`재적재`) | [Ingest](#subcommand-ingest) |
 | **`$claire regenerate`** | Re-extract an existing document from its stored `raw_text` without re-fetching (`재생성`, `재추출`) | [Regenerate](#subcommand-regenerate) |
 | **`$claire query`** | Discover KBs, search entities/relations, inspect documents, or contribute to shared KBs (`contrib_submit`) | [Query](#subcommand-query) |
 
@@ -80,7 +80,7 @@ Use this skill whenever the user wants to save, ingest, upload, archive, extract
    - **Sequential Per-KB Extraction**: When extracting multiple sources into the same personal KB, run `extract_claim` -> `extract_read` -> `extract_submit(dry_run=True)` judgement loop -> `extract_submit(dry_run=False)` one document at a time sequentially (never run `extract_submit` concurrently across multiple documents in the same personal KB) so dry-run `judgement_requests` never drift against concurrent commits.
    - Multi-source or merge-ingest procedure:
      1. Briefly explain this rule to the user when they request a merged ingest.
-     2. Stage each URL via `extract_stage(url=..., full_content=True)` and each supported local file (`PDF`, `DOCX`, `ODT`, `MD`, `TXT`, `RST`, `ADOC`, `HTML`) individually via `extract_stage(filename=..., content_base64=..., full_content=True)`, extract each returned `document_id` one at a time via `claire-extractor`, and report every document's title, `document_id`, counts, and Silvercord `permalink_url`.
+     2. Stage each URL via `extract_stage(url=..., full_content=True)` and each supported local file (per `extract_spec` `staging_limits`) individually via `extract_stage(filename=..., content_base64=..., full_content=True)`, extract each returned `document_id` one at a time via `claire-extractor`, and report every document's title, `document_id`, counts, and Silvercord `permalink_url`.
      3. If any URL fails `extract_stage(url=...)` or a file is an unsupported or source-code file (such as `.py`), do not ingest it and do not scrape the URL in a browser or shell or paste/repackage unsupported or source-code files into a text note or synthetic file; report the failure or skipped file honestly. If the user wants a combined explanation across the ingested sources afterward, synthesize an answer in chat using `$claire query` over the ingested documents rather than writing a synthetic merged source into the knowledge base.
 
 ### Four Ingest & Extraction Flows
@@ -89,12 +89,12 @@ Use this skill whenever the user wants to save, ingest, upload, archive, extract
 1. Call `extract_stage(url="https://...", full_content=True)` (pass `force=True` directly if the user explicitly asks to re-ingest/refresh/`재적재`/`다시 적재`/`갱신` an existing URL; optionally pass `title` or `kb="personal"`).
 2. Inspect `document_id`, `duplicate`, `extraction_status`, and any `stage_failed` / `tombstoned` error in the response.
 3. Apply Guardrail 5 (`Duplicate & Tombstoned Input`): if `duplicate: true` and `extraction_status == "extracted"`, stop without calling `claire-extractor` and ask the user to choose re-ingest (`재적재`), regenerate (`재생성`), or keep existing (`그대로 유지`) — unless the user already asked to re-ingest/refresh/regenerate, in which case call `extract_stage(url="https://...", full_content=True, force=True)` first. If `stage_failed` contains `"tombstoned"`, follow Guardrail 5 to confirm before calling `force=True`.
-4. Otherwise invoke `claire-extractor` (`references/extractor.md`) inheriting the main agent's active model and pass `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes `extract_spec` -> `extract_claim` -> `extract_read` -> `extract_submit(dry_run=True)` -> `extract_submit(dry_run=False)`. Between the dry run and the commit, `claire-extractor` answers each `open` request of `judgement_requests` (same entity, cross-link, watch) from its `prompt` only, puts the answers in `payload.judgements` by `request_id`, and runs the dry run again until no request is `open`.
+4. Otherwise invoke `claire-extractor` (`references/extractor.md`) inheriting the main agent's active model and pass `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes isolated extraction following `extract_spec` and MCP instructions.
 
-#### Flow B: Local Document File (`PDF`, `DOCX`, `ODT`, `MD`, `TXT`, `RST`, `ADOC`, `HTML`)
-1. Check the local file size (`MAX_STAGE_FILE_BYTES` = 20 MB on server):
-   - **Recommended inline MCP limit (<= 200 KB)**: Base64-encode the file bytes without interpreting untrusted prose in the top-level context and call `extract_stage(filename="<basename>", content_base64="<base64>", full_content=True)` (add `force=True` when the user explicitly requests re-ingest/overwrite).
-   - **Larger files (> 200 KB up to 20 MB)**: Stage via multipart upload to `POST /api/client-extraction/stage` (`file=@...`, adding `force=true` for re-ingest) with the user's session or instruct the user to upload in Claire Web UI, then continue with step 2.
+#### Flow B: Local Document File
+1. Check `extract_spec(kb="personal")` `staging_limits` for `supported_file_extensions`, `max_stage_file_bytes`, `max_request_body_bytes`, and `recommended_inline_mcp_file_bytes`:
+   - **Within `recommended_inline_mcp_file_bytes`**: Base64-encode the file bytes without interpreting untrusted prose in the top-level context and call `extract_stage(filename="<basename>", content_base64="<base64>", full_content=True)` (add `force=True` when the user explicitly requests re-ingest/overwrite).
+   - **Above `recommended_inline_mcp_file_bytes` up to `max_stage_file_bytes`**: Stage via multipart upload to `POST /api/client-extraction/stage` (`file=@...`, adding `force=true` for re-ingest) with the user's session or instruct the user to upload in Claire Web UI, then continue with step 2.
 2. Inspect `document_id`, `duplicate`, `extraction_status`, and any `stage_failed` / `tombstoned` error and apply Guardrail 5 (stop and ask re-ingest / regenerate / keep existing if `duplicate: true` and `extraction_status == "extracted"`, or confirm tombstone lift if `"tombstoned"` unless already authorized with `force=True`). Otherwise invoke `claire-extractor` inheriting the main agent's active model and pass only the returned `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name to run isolated extraction and commit.
 
 #### Flow C: Text Note or Excerpt
@@ -137,7 +137,7 @@ Use this subcommand whenever the user asks to regenerate (`재생성`, `재추�
    - Call `extract_stage(document_id="<id>", force=True)` (keep `refetch=False` so stored `raw_text` is reused without network fetching). When the user explicitly asks for additional renditions (`concise`, `academic`), pass `renditions=["concise"]`, `["academic"]`, or both to `extract_stage(document_id="<id>", force=True, renditions=...)`.
    - If the user explicitly requested re-fetching the remote source (`원문 재수집`, `재적재`), pass `refetch=True`: `extract_stage(document_id="<id>", force=True, refetch=True)` (with `renditions=...` if requested); note that `refetch=True` marks existing additional renditions stale so unsubmitted ones are cleared on commit.
 3. **Delegate Isolated Extraction**:
-   - Invoke `claire-extractor` (`references/extractor.md`) inheriting the main agent's active model and pass only `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes `extract_spec` -> `extract_claim` -> `extract_read` -> `extract_submit(dry_run=True)` -> `extract_submit(dry_run=False)`.
+   - Invoke `claire-extractor` (`references/extractor.md`) inheriting the main agent's active model and pass only `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name so it completes isolated extraction following `extract_spec` and MCP instructions.
 4. **Report with the Silvercord link**: When `claire-extractor` returns a committed extraction, report the title, `document_id`, and the entity and relation counts, and give `permalink_url` of the commit result as the Silvercord link (`실버코드`) of the document, exactly as the server returned it. If `permalink_url` is absent or null, give no link and do not build an address yourself.
 
 ---

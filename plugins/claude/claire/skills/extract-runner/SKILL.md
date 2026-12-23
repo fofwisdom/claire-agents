@@ -5,7 +5,7 @@ user-invocable: false
 argument-hint: "<document_id> [model=<active_model_name>] [server=<mcp_server_name>]"
 context: fork
 agent: claire:extractor
-allowed-tools: [mcp__claire__extract_spec, mcp__claire__extract_queue, mcp__claire__extract_claim, mcp__claire__extract_read, mcp__claire__extract_submit, mcp__claire__kb_list, mcp__claire__entity_search, mcp__claire__graph_neighbors]
+allowed-tools: [mcp__claire__extract_spec, mcp__claire__extract_queue, mcp__claire__extract_claim, mcp__claire__extract_release, mcp__claire__extract_read, mcp__claire__extract_submit, mcp__claire__kb_list, mcp__claire__entity_search, mcp__claire__graph_neighbors]
 ---
 
 Extract the staged Claire Bible source for `$ARGUMENTS` using `claire:extractor` (`extractor` holds the full extraction, security fence, AsciiDoc, and ontology rules).

@@ -6,7 +6,7 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "a2f9c0dfc3525c02fbc49fe956b5dbecc775ecdf643fd6dfd30e8dd9a0379d2d",
+          "sha256": "52825be8db100953b0ad725796f8345ce8c8a880d5fff7f61674c38274e50798",
           "size": 3697
         },
         {
@@ -21,18 +21,18 @@
         },
         {
           "path": "plugin.json",
-          "sha256": "01c8426641baaa10874d7c9e9973d1a10cca6a98251d17ed9f543c1425a5fc0d",
+          "sha256": "3cbecd9e312fd57e469bfd985290dd9d8de4365882c6243aaab0f3b9d879ac0b",
           "size": 853
         },
         {
           "path": "rules/AGENTS.md",
-          "sha256": "6ba357405f80a8a260611d0edb7d2b52e0b814c548c95f8bec3376e2487bec21",
-          "size": 7224
+          "sha256": "ede9ffb80ef0054dca8e46ba5e53b24c4e60411ddc1299ae4bbe77a7270cdbef",
+          "size": 7498
         },
         {
           "path": "skills/claire/SKILL.md",
-          "sha256": "c1e4c5ef4475280c061ae1af4e2c3664edca8aa6281c01365bf730726fc67b0a",
-          "size": 24784
+          "sha256": "7076b73f051ba2423f8a8ef5ab0dc6fae704cfc29ebd4f2c66db1275b91534d3",
+          "size": 29878
         }
       ],
       "id": "claire-antigravity",
@@ -43,19 +43,19 @@
         "write"
       ],
       "target": "antigravity",
-      "version": "0.0.28"
+      "version": "0.0.29"
     },
     {
       "client_id": "claude",
       "files": [
         {
           "path": ".claude-plugin/plugin.json",
-          "sha256": "e5591acb517cfc710ec72cb4d4e9a3180777d023e8580aaf979a8187fa4a7d98",
+          "sha256": "aa91d9221a216a98dc7e2065c953bda587b566a15757a859b37704081809e78b",
           "size": 495
         },
         {
           "path": "README.md",
-          "sha256": "02467be036109c3b8cb67e7e20e0535ccb577608a5801a8b35ab062bd7638a78",
+          "sha256": "8dae157997af31c316dfa41682adb24acb1cdd0fe85453bd65ae23d57aad0e36",
           "size": 3397
         },
         {
@@ -80,13 +80,13 @@
         },
         {
           "path": "skills/ingest/SKILL.md",
-          "sha256": "977252e149f0a9df98522583b9ffe4ef138c31591cb8d568d63f87fa25110717",
-          "size": 15382
+          "sha256": "8faf1f4b127cc41e31cdca06d5ea9536b087c19a5e5fe3feefc8667494cde223",
+          "size": 16999
         },
         {
           "path": "skills/query/SKILL.md",
-          "sha256": "74ac30a6ed75098713db02118a21bbb0c34a1f268cdb0dd4990ac1093d616c6e",
-          "size": 8493
+          "sha256": "e35dbcba7f03be90a5ae3d6809c927adab541c1dca1a07ef577489173687ac41",
+          "size": 12263
         },
         {
           "path": "skills/regenerate/SKILL.md",
@@ -102,19 +102,19 @@
         "write"
       ],
       "target": "claude",
-      "version": "0.0.28"
+      "version": "0.0.29"
     },
     {
       "client_id": "codex",
       "files": [
         {
           "path": ".codex-plugin/plugin.json",
-          "sha256": "60d337cd800e9c540e66a1accc4a800a3bfcdf28c880c93ff729c26c73c2d3d7",
+          "sha256": "9f2639abbe416a60c938dccb900ec6b8b6674f65aad36907b5301a39c0683c58",
           "size": 678
         },
         {
           "path": "README.md",
-          "sha256": "b4c95cd0462119ff4be6d50fde3924eadd69e6c2c0c415029e81bf23ae023831",
+          "sha256": "2a6cecda57004fdeffa71c423697430d00e137f40c50be29437b6619c5b4d151",
           "size": 4157
         },
         {
@@ -139,13 +139,13 @@
         },
         {
           "path": "rules/AGENTS.md",
-          "sha256": "fbe6aacfa7273d1aac549154b8e2472d38918586ac721224a6209cee3f22ec3a",
-          "size": 7212
+          "sha256": "2b07a712af3f1ce32b4bada2b0cab4bcc1febb0bbbe3bf9a9f3bfe76d7e78ed3",
+          "size": 7486
         },
         {
           "path": "skills/claire/SKILL.md",
-          "sha256": "b766366880c75be45decd48b967e9e8bd78e35f062e6bfe433e7f647a15368d1",
-          "size": 26937
+          "sha256": "162296b281a134200302d162ab9962e226b95152cae5c986887d2075fc9e9fb8",
+          "size": 32031
         },
         {
           "path": "skills/claire/agents/openai.yaml",
@@ -176,9 +176,9 @@
         "write"
       ],
       "target": "codex",
-      "version": "0.0.28"
+      "version": "0.0.29"
     }
   ],
   "repo": "fofwisdom/claire-agents",
-  "version": "0.0.28"
+  "version": "0.0.29"
 }

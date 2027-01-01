@@ -6,7 +6,7 @@ Provides isolated client extraction (`claire-extractor`) and the unified `claire
 
 This plugin works together with a standalone **`claire`** MCP entry in `~/.gemini/config/mcp_config.json`, so plugin upgrades never overwrite your server URL:
 
-1. Use Claire **`/account/mcp`** **Antigravity quick setup prompt** (installs `claire-antigravity-v0.0.29.zip` into `~/.gemini/config/plugins/claire`), OR download `mcp_config.json` from **`/account/mcp`** and place/merge `"claire": {"url": "https://<your-claire-server>/mcp"}` inside `~/.gemini/config/mcp_config.json`.
+1. Place/merge `"claire": {"url": "https://<your-claire-bible-server>/mcp"}` inside `~/.gemini/config/mcp_config.json` and install `claire-antigravity-v0.0.29.zip` into `~/.gemini/config/plugins/claire` (as a helper, the Claire Bible `/account/mcp` console page provides the copyable **Antigravity quick setup prompt**, a starter `mcp_config.json` download, and OAuth grant management; do not use `/account/mcp` as the connection URL).
 2. In Antigravity, open **`Customizations -> Installed -> MCP Servers`**, click **`Authenticate`** next to **`claire`**, sign in and approve both `readonly` and `write` scopes in the browser, copy the authorization code, paste it into **`Enter authorization code`**, and click **`Submit`**.
 
 ## 2. Starter Workflows & Unified `claire` Skill

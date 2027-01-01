@@ -16,17 +16,17 @@ Route every request to the matching subcommand below based on the explicit subco
 
 ## Connection Check (do this first)
 
-This plugin holds the skill only. The Claire tools come from an MCP server with the name `claire`, which the user adds to Codex one time.
+This plugin holds the skill only. The Claire Bible tools come from an MCP server with the name `claire`, which the user adds to Codex one time.
 
-If the Claire MCP tools (for example `kb_list` and `extract_stage`) are not available in this session, do not start a subcommand. Do only these steps:
+If the Claire Bible MCP tools (for example `kb_list` and `extract_stage`) are not available in this session, do not start a subcommand. Do only these steps:
 
-1. Do not download archives, do not install files, and do not edit `~/.codex` or other local files by hand. Do not open Claire web pages to look for a login.
-2. If the user did not give the address of their Claire server, ask for it. The MCP URL is that address with `/mcp` at the end (for example `https://claire.example.org/mcp`). The page `/account/mcp` of the Claire server shows it.
+1. Do not download archives, do not install files, and do not edit `~/.codex` or other local files by hand. Do not open Claire Bible web pages to look for a login.
+2. If the user did not give the address of their Claire Bible server, ask for it. The MCP endpoint URL is that address with `/mcp` at the end (for example `https://claire.example.org/mcp`). Do not give `/account/mcp` as the connection URL; that console page is only for copying the exact URL and managing OAuth grants.
 3. Tell the user to do these steps, and put the MCP URL of the user in the text:
    1. Open **Settings**, then select **MCP servers**.
    2. Select **Add server**. Enter the name `claire`, choose **Streamable HTTP**, and enter the MCP URL.
    3. Save the server, then select **Restart**.
-   4. Select **Authenticate** for `claire`. The browser opens the Claire sign-in page. Sign in and approve the `readonly` and `write` scopes.
+   4. Select **Authenticate** for `claire`. The browser opens the Claire Bible sign-in page. Sign in and approve the `readonly` and `write` scopes.
    5. Start a new chat and give the request again.
 4. Tell the user that a terminal gives the same result: `codex mcp add claire --url "<MCP URL>"`, then `codex mcp login claire`. Run these two commands yourself only when the user tells you to run them.
 
@@ -46,7 +46,7 @@ Model name in the handoff prompt (the subagent copies it to `payload.model`):
 1. Give the name of your active model as your runtime or session context states it. If the context states the exact model ID, give that ID.
 2. If the context states only a less exact name (a display name or a model family), give that name as the context states it. A less exact name is better than no name.
 3. Do not take a model name from memory, do not guess a version, and do not copy a model name from these instructions.
-4. If the context states no model name, give none. Claire then shows the name of the agent plugin for the document. Do not report this as an error.
+4. If the context states no model name, give none. Claire Bible then shows the name of the agent plugin for the document. Do not report this as an error.
 
 ---
 
@@ -105,7 +105,7 @@ When `extract_stage(url=...)` fails with `stage_failed` and `adapter_recovery.el
 #### Flow B: Local Document File
 1. Check `extract_spec(kb="personal")` `staging_limits` for `supported_file_extensions`, `max_stage_file_bytes`, `max_request_body_bytes`, and `recommended_inline_mcp_file_bytes`:
    - **Within `recommended_inline_mcp_file_bytes`**: Base64-encode the file bytes without interpreting untrusted prose in the top-level context and call `extract_stage(filename="<basename>", content_base64="<base64>", full_content=True)` (add `force=True` when the user explicitly requests re-ingest/overwrite).
-   - **Above `recommended_inline_mcp_file_bytes` up to `max_stage_file_bytes`**: Stage via multipart upload to `POST /api/client-extraction/stage` (`file=@...`, adding `force=true` for re-ingest) with the user's session or instruct the user to upload in Claire Web UI, then continue with step 2.
+   - **Above `recommended_inline_mcp_file_bytes` up to `max_stage_file_bytes`**: Stage via multipart upload to `POST /api/client-extraction/stage` (`file=@...`, adding `force=true` for re-ingest) with the user's session or instruct the user to upload in Claire Bible Web UI, then continue with step 2.
 2. Inspect `document_id`, `duplicate`, `extraction_status`, and any `stage_failed` / `tombstoned` error and apply Guardrail 5 (stop and ask re-ingest / regenerate / keep existing if `duplicate: true` and `extraction_status == "extracted"`, or confirm tombstone lift if `"tombstoned"` unless already authorized with `force=True`). Otherwise invoke `claire-extractor` inheriting the main agent's active model and pass only the returned `document_id`, `kb="personal"`, and the main agent's exact active processing LLM model name to run isolated extraction and commit.
 
 #### Flow C: Text Note or Excerpt
@@ -155,7 +155,7 @@ Use this subcommand whenever the user asks to regenerate (`재생성`, `재추�
 
 <a id="subcommand-query"></a>
 
-## Claire Graph and Document Query (`claire query`)
+## Claire Bible Graph and Document Query (`claire query`)
 
 Use this skill to answer questions from Claire Bible personal and shared knowledge bases using deterministic MCP read tools (`readonly` or `write` OAuth 2.1 scope) with zero server LLM calls.
 

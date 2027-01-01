@@ -6,13 +6,13 @@
       "files": [
         {
           "path": "README.md",
-          "sha256": "52825be8db100953b0ad725796f8345ce8c8a880d5fff7f61674c38274e50798",
-          "size": 3697
+          "sha256": "42d44c8dda75ca090ec193fcfdf241622a0131abba9ae8932dae2dcb928d59bd",
+          "size": 3812
         },
         {
           "path": "agents/claire-extractor.md",
-          "sha256": "1259d93084463081cfc5197137cc9990c42e954aaad57dee331d0448f6a7715b",
-          "size": 8650
+          "sha256": "0da93ee6c8e535f1a628f388f5becdb29125959c9394b51b795445410a67e052",
+          "size": 8674
         },
         {
           "path": "assets/logo.svg",
@@ -26,13 +26,13 @@
         },
         {
           "path": "rules/AGENTS.md",
-          "sha256": "ede9ffb80ef0054dca8e46ba5e53b24c4e60411ddc1299ae4bbe77a7270cdbef",
-          "size": 7498
+          "sha256": "aa2af13e7712707eaa00f58128c8d62e67dc36a1221b750fcfde270d3aabb133",
+          "size": 7510
         },
         {
           "path": "skills/claire/SKILL.md",
-          "sha256": "7076b73f051ba2423f8a8ef5ab0dc6fae704cfc29ebd4f2c66db1275b91534d3",
-          "size": 29878
+          "sha256": "24cb144bd918b84d7dee8ef125482d52134fa9f580bafafca95d763bb7703c02",
+          "size": 29890
         }
       ],
       "id": "claire-antigravity",
@@ -55,13 +55,13 @@
         },
         {
           "path": "README.md",
-          "sha256": "8dae157997af31c316dfa41682adb24acb1cdd0fe85453bd65ae23d57aad0e36",
-          "size": 3397
+          "sha256": "145aeeba5a8decfc2507ff7d21c79d7a218aee8a45130febc69c7c8e454aaa01",
+          "size": 3935
         },
         {
           "path": "agents/extractor.md",
-          "sha256": "b039b2721a6e4b5fe4b88575c7d1e9b76cae9ac9a4ad196544093aef6218581a",
-          "size": 8927
+          "sha256": "57aca25cbda4528699efe330ed699c931e679d376d7f4a1806a3ddb4513d491f",
+          "size": 8945
         },
         {
           "path": "assets/icon.png",
@@ -80,18 +80,18 @@
         },
         {
           "path": "skills/ingest/SKILL.md",
-          "sha256": "8faf1f4b127cc41e31cdca06d5ea9536b087c19a5e5fe3feefc8667494cde223",
-          "size": 16999
+          "sha256": "d59e2034bb774e1134ed6273e896e509972443f597cb9bfbdf1cbf99a224d23c",
+          "size": 17884
         },
         {
           "path": "skills/query/SKILL.md",
-          "sha256": "e35dbcba7f03be90a5ae3d6809c927adab541c1dca1a07ef577489173687ac41",
-          "size": 12263
+          "sha256": "2454f54b3c05b3706150ca83c32a44a7350ce5b742180d9099637bfc377cf9ac",
+          "size": 13148
         },
         {
           "path": "skills/regenerate/SKILL.md",
-          "sha256": "ff1d76aaa133833c04c26e0118e4f704c87eab0bf9aeef6ee0126b8225599d00",
-          "size": 5205
+          "sha256": "b18f872a0ad959cbafe7dfdd3fa75c33e20bb9d55095f75350581f27484fe32a",
+          "size": 6084
         }
       ],
       "id": "claire-claude",
@@ -114,18 +114,18 @@
         },
         {
           "path": "README.md",
-          "sha256": "2a6cecda57004fdeffa71c423697430d00e137f40c50be29437b6619c5b4d151",
-          "size": 4157
+          "sha256": "bf0a1280d058c81a7b392c79b21eb142dfdc569a816dddcf04634a187702bbb8",
+          "size": 4268
         },
         {
           "path": "agents/claire-extractor.md",
-          "sha256": "7839efb6f076b1927889f9fda4f83a97f5e0efd8c3a0b82bc7de1614ae4420bf",
-          "size": 8541
+          "sha256": "51ec570b1345ed667fa4c481a52dae0c25506159ed25e1e54c292aa54a3f69b1",
+          "size": 8559
         },
         {
           "path": "agents/claire-extractor.toml",
-          "sha256": "b95976607e7e65597b194994b61ea8e245e16047fe550d948a2243a9757f820e",
-          "size": 8427
+          "sha256": "9cdd190ae358121a58ff58beceab4926369432acf4c303e92efb66d291d64ea8",
+          "size": 8445
         },
         {
           "path": "assets/icon.png",
@@ -139,13 +139,13 @@
         },
         {
           "path": "rules/AGENTS.md",
-          "sha256": "2b07a712af3f1ce32b4bada2b0cab4bcc1febb0bbbe3bf9a9f3bfe76d7e78ed3",
-          "size": 7486
+          "sha256": "306c3deba257dd55eab8c3eaf7ec456a042fefa70829ec133867e65988f38d07",
+          "size": 7498
         },
         {
           "path": "skills/claire/SKILL.md",
-          "sha256": "162296b281a134200302d162ab9962e226b95152cae5c986887d2075fc9e9fb8",
-          "size": 32031
+          "sha256": "a287a3527e2ea2fd5f86f64ca33ba436f93dc8ca05edea29c1710b5bfec1bd4c",
+          "size": 32162
         },
         {
           "path": "skills/claire/agents/openai.yaml",
@@ -164,8 +164,8 @@
         },
         {
           "path": "skills/claire/references/extractor.md",
-          "sha256": "314655aeabfce64bb0f3eafe7dd34b7af3e03e0855299ee1929aa34fb56f9fbf",
-          "size": 8127
+          "sha256": "1764ab6eba7d1484d04c01b9e0541b4e3407d80e7f3f795e2c022365aed09418",
+          "size": 8139
         }
       ],
       "id": "claire-codex",

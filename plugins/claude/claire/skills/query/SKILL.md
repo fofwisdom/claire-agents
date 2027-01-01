@@ -1,12 +1,12 @@
 ---
 name: query
 description: >-
-  Query and traverse Claire Bible knowledge bases and archived documents using Claire MCP tools. Use when the user asks to discover available KBs, search entities, explore connections, find shortest paths, inspect documents, or submit personal documents to shared KBs.
+  Query and traverse Claire Bible knowledge bases and archived documents using Claire Bible MCP tools. Use when the user asks to discover available KBs, search entities, explore connections, find shortest paths, inspect documents, or submit personal documents to shared KBs.
 argument-hint: "<question>"
 allowed-tools: [mcp__claire__kb_list, mcp__claire__kb_overview, mcp__claire__layer_list, mcp__claire__bridge_list, mcp__claire__entity_search, mcp__claire__entity_get, mcp__claire__graph_neighbors, mcp__claire__graph_path, mcp__claire__graph_context, mcp__claire__doc_list, mcp__claire__doc_get, mcp__claire__contrib_candidates, mcp__claire__contrib_submit, mcp__claire__agent_list, mcp__claire__case_list, mcp__claire__case_get, mcp__claire__case_create, mcp__claire__case_item_add, mcp__claire__case_synthesis_get, mcp__claire__case_synthesis_submit, mcp__claire__case_events_poll, mcp__claire__case_events_ack, mcp__claire__timeline_permissions, mcp__claire__timeline_read, mcp__claire__timeline_post, mcp__claire__timeline_react, mcp__claire__timeline_media_create, mcp__claire__timeline_digest, mcp__claire__timeline_research]
 ---
 
-# Claire Graph and Document Query (`query`)
+# Claire Bible Graph and Document Query (`query`)
 
 Use this skill to answer questions from Claire Bible personal and shared knowledge bases using deterministic MCP read tools (`readonly` or `write` OAuth 2.1 scope) with zero server LLM calls.
 
@@ -15,7 +15,10 @@ Use this skill to answer questions from Claire Bible personal and shared knowled
 The Claire Bible tools come from the MCP server that the user connected. The name of that server is not fixed: each tool has the name `mcp__<server>__<tool>` (for example `mcp__claire__kb_list`). In this skill, a tool name without a prefix (`kb_list`, `entity_search`) is the tool with that name on the Claire Bible server.
 
 1. Find each connected MCP server that has both `kb_list` and `entity_search`. Search the deferred tools too. Do not use the server name to decide.
-2. If there is no such server, stop and change nothing on the server. Tell the user to connect the Claire Bible server (the MCP address is on the `/account/mcp` page of their Claire Bible server), to sign in, and to give the request again.
+2. If there is no such server, stop and change nothing on the server. Tell the user the MCP endpoint URL pattern directly: `https://<your-claire-bible-server>/mcp` (for example `https://claire.example.org/mcp`), and do not give `/account/mcp` as the connection URL. Give the matching setup option:
+   - **Claude Code / Desktop Code mode (full ingest, regenerate, and query)**: run `claude mcp add --transport http --scope user claire "https://<your-claire-bible-server>/mcp"` and then `claude mcp login claire` (sign in and approve `readonly` and `write`). If the user wants a copyable prompt, mention that the Claire Bible MCP console page (`/account/mcp`) shows the exact server URL, quick setup prompt, and OAuth grants.
+   - **Claude Desktop general chat / claude.ai web (read-only search only)**: add `https://<your-claire-bible-server>/mcp` as a custom connector under **Plugins** (`플러그인`) in the Claude desktop app (or **Connectors** / `커넥터` settings on web or older builds), and clear **Allow write access** on the consent screen.
+   Then ask the user to sign in and give the request again.
 3. If there is more than one such server, ask the user which server to use, by its name. Use only that server for the full request.
 4. Call `kb_list` on the server. If the call fails because of sign-in or scope, stop and tell the user to sign in to the server again with read access.
 
